@@ -2,14 +2,12 @@
 #define STACK_H_INCLUDED
 #include <iostream>
 
-int const MAXSTACK = 10; 
-
 using namespace std;
+int const MAXSTACK = 43739;
 
 typedef int infotype;
 
-struct stack
-{
+struct stack {
     infotype info[MAXSTACK];
     int top;
 };
