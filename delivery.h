@@ -4,7 +4,7 @@
 #include <string>
 
 using namespace std;
-const int MAXSTACK = 43739;
+const int MAXSTACK = 50000;
 
 struct Delivery{
     string orderID;
@@ -28,13 +28,6 @@ struct Delivery{
 typedef Delivery infotype;
 typedef struct elmList *address;
 
-
-// struct elmList {
-//     infotype info;
-//     address next;
-//     address prev;
-// };
-
 struct stack{
     infotype info[MAXSTACK];
     int top;
@@ -43,15 +36,16 @@ struct stack{
 
 void createStack(stack &s);
 
-bool isFull(stack s);
-bool isEmpty(stack s);
+bool isFull(const stack s);
+bool isEmpty(const stack s);
 
 void push(stack &s, string id, int time);
 infotype pop(stack &s);
 
-int sumStack(stack s);
-void printInfo(stack s);
+void printInfo(const stack s);
 
+int pivotPoint(stack &s, int low, int high);
 void quickSortIteration(stack &s);
 void quickSortRecursive(stack &s);
+
 #endif

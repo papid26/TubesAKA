@@ -5,11 +5,11 @@ void createStack(stack &s){
     s.top = 0;
 }
 
-bool isFull(stack s){
+bool isFull(const stack s){
     return s.top == MAXSTACK;
 
 }
-bool isEmpty(stack s){
+bool isEmpty(const stack s){
     return s.top == 0;
 }
 
@@ -24,7 +24,7 @@ void push(stack &s, string id, int time){
     
 }
 
-infotype pop(stack s){
+infotype pop(stack &s){
     infotype x;
 
     s.top = s.top -1;
@@ -33,8 +33,8 @@ infotype pop(stack s){
     return x;
 }
 
-void printInfo(stack s){
-    for (size_t i = 0; i < MAXSTACK; i++)
+void printInfo(const stack s){
+    for (int i = 0; i < s.top; i++)
     {
         cout <<"[ "<< "No. " << i << " order ID: "<< s.info[i].orderID << " Delivery Time: " << s.info[i].deliveryTime << "]" << endl;
     }
@@ -43,8 +43,77 @@ void printInfo(stack s){
     
 }
 
-void quickSortIteration(stack &s){
+int pivotPoint(stack &s, int low, int high) {
+    int pivot = s.info[low + (high - low) / 2].deliveryTime;
+    int i = low - 1;
+    int j = high + 1;
+    infotype temp;
+
+    while (true) {
+        
+        do {
+            j--;
+        } while (s.info[j].deliveryTime > pivot);
+
+        do {
+            i++;
+        } while (s.info[i].deliveryTime < pivot);
+
+        
+        if (i >= j) {
+            return j;
+        }
+
+        temp = s.info[i];
+        s.info[i] = s.info[j];
+        s.info[j] = temp;
+    }
+}
+
+void quickSortIteration(stack &s) {
     
+    if (s.top <= 1) {
+        return;
+    }
+
+    static stack t;
+    createStack(t);
+
+    infotype tempIn, tempOut;
+    tempIn.orderID = "";
+
+    tempIn.deliveryTime = 0;
+    push(t, tempIn.orderID, tempIn.deliveryTime);
+
+    
+    tempIn.deliveryTime = s.top - 1;
+    push(t, tempIn.orderID, tempIn.deliveryTime);
+
+    while (isEmpty(t) == false) {
+        tempOut = pop(t);
+        int high = tempOut.deliveryTime;
+
+        tempOut = pop(t);
+        int low = tempOut.deliveryTime;
+
+        int pivot = pivotPoint(s, low, high);
+
+        if (pivot > low) {
+            tempIn.deliveryTime = low;
+            push(t, tempIn.orderID, tempIn.deliveryTime);
+
+            tempIn.deliveryTime = pivot;
+            push(t, tempIn.orderID, tempIn.deliveryTime);
+        }
+
+        if (pivot + 1 < high) {
+            tempIn.deliveryTime = pivot + 1;
+            push(t, tempIn.orderID, tempIn.deliveryTime);
+
+            tempIn.deliveryTime = high;
+            push(t, tempIn.orderID, tempIn.deliveryTime);
+        }
+    }
 }
 
 void quickSortRecursion(stack &s){

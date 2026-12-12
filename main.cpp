@@ -22,6 +22,8 @@ int main(){
     cout << endl;
 
     cout << "------- DATA -------" << endl ;
+    quickSortIteration(s);
     printInfo(s);
+
 
 }
