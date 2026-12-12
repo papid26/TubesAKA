@@ -42,3 +42,16 @@ void printInfo(stack s){
     cout << endl;
     
 }
+
+void quickSortIteration(stack &s){
+    
+}
+
+void quickSortRecursion(stack &s){
+    if (isEmpty(s)){
+        return;
+    }
+    while (isEmpty(s) == false){
+        
+    }
+}
