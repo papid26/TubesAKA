@@ -116,11 +116,23 @@ void quickSortIteration(stack &s) {
     }
 }
 
-void quickSortRecursion(stack &s){
-    if (isEmpty(s)){
+
+void quickSortRecursive(stack &s, int low, int high) {
+    
+    if (low >= high) {
         return;
     }
-    while (isEmpty(s) == false){
-        
+
+    int p = pivotPoint(s, low, high);
+
+    quickSortRecursive(s, low, p);
+    quickSortRecursive(s, p + 1, high);
+}
+
+void quickSortRecursive(stack &s) {
+    if (s.top <= 1) {
+        return;
     }
+
+    quickSortRecursive(s, 0, s.top - 1);
 }
