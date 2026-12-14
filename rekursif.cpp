@@ -20,6 +20,7 @@ int main(){
         time = delivery_time[i];
         push(s,id,time);
     }
+    
     cout << endl;
 
     cout << "------- DATA -------" << endl ;
