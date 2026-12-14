@@ -36,8 +36,8 @@ struct stack{
 
 void createStack(stack &s);
 
-bool isFull(const stack s);
-bool isEmpty(const stack s);
+bool isFull(const stack &s);
+bool isEmpty(const stack &s);
 
 void push(stack &s, string id, int time);
 infotype pop(stack &s);

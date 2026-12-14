@@ -5,11 +5,11 @@ void createStack(stack &s){
     s.top = 0;
 }
 
-bool isFull(const stack s){
+bool isFull(const stack &s){
     return s.top == MAXSTACK;
 
 }
-bool isEmpty(const stack s){
+bool isEmpty(const stack &s){
     return s.top == 0;
 }
 
@@ -71,47 +71,43 @@ int pivotPoint(stack &s, int low, int high) {
 }
 
 void quickSortIteration(stack &s) {
-    
     if (s.top <= 1) {
         return;
     }
 
-    static stack t;
-    createStack(t);
+    int stackBantu[1024];
+    int topBantu = -1;
 
-    infotype tempIn, tempOut;
-    tempIn.orderID = "";
+    topBantu++;
+    stackBantu[topBantu] = 0;
 
-    tempIn.deliveryTime = 0;
-    push(t, tempIn.orderID, tempIn.deliveryTime);
+    topBantu++;
+    stackBantu[topBantu] = s.top - 1;
 
-    
-    tempIn.deliveryTime = s.top - 1;
-    push(t, tempIn.orderID, tempIn.deliveryTime);
+    while (topBantu >= 0) {
 
-    while (isEmpty(t) == false) {
-        tempOut = pop(t);
-        int high = tempOut.deliveryTime;
+        int high = stackBantu[topBantu];
+        topBantu--;
 
-        tempOut = pop(t);
-        int low = tempOut.deliveryTime;
+        int low = stackBantu[topBantu];
+        topBantu--;
 
         int pivot = pivotPoint(s, low, high);
 
         if (pivot > low) {
-            tempIn.deliveryTime = low;
-            push(t, tempIn.orderID, tempIn.deliveryTime);
+            topBantu++;
+            stackBantu[topBantu] = low;
 
-            tempIn.deliveryTime = pivot;
-            push(t, tempIn.orderID, tempIn.deliveryTime);
+            topBantu++;
+            stackBantu[topBantu] = pivot;
         }
 
         if (pivot + 1 < high) {
-            tempIn.deliveryTime = pivot + 1;
-            push(t, tempIn.orderID, tempIn.deliveryTime);
+            topBantu++;
+            stackBantu[topBantu] = pivot + 1;
 
-            tempIn.deliveryTime = high;
-            push(t, tempIn.orderID, tempIn.deliveryTime);
+            topBantu++;
+            stackBantu[topBantu] = high;
         }
     }
 }
