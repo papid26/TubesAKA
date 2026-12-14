@@ -45,6 +45,7 @@ infotype pop(stack &s);
 void printInfo(const stack s);
 
 int pivotPoint(stack &s, int low, int high);
+int pivotRight(stack &s, int low, int high);
 void quickSortIteration(stack &s);
 
 void quickSortRecursive(stack &s, int low, int high);

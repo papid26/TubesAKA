@@ -70,6 +70,28 @@ int pivotPoint(stack &s, int low, int high) {
     }
 }
 
+int pivotRight(stack &s, int low, int high) {
+    int pivot = s.info[high].deliveryTime;
+    int i = low - 1;
+    infotype temp;
+
+    for (int j = low; j < high; j++) {
+        if (s.info[j].deliveryTime <= pivot) {
+            i++;
+            temp = s.info[i];
+            s.info[i] = s.info[j];
+            s.info[j] = temp;
+        }
+    }
+
+    int pivotIndex = i + 1;
+    temp = s.info[pivotIndex];
+    s.info[pivotIndex] = s.info[high];
+    s.info[high] = temp;
+
+    return pivotIndex;
+}
+
 void quickSortIteration(stack &s) {
     if (s.top <= 1) {
         return;
@@ -92,14 +114,14 @@ void quickSortIteration(stack &s) {
         int low = stackBantu[topBantu];
         topBantu--;
 
-        int pivot = pivotPoint(s, low, high);
+        int pivot = pivotRight(s, low, high);
 
-        if (pivot > low) {
+        if (pivot - 1 > low) {
             topBantu++;
             stackBantu[topBantu] = low;
 
             topBantu++;
-            stackBantu[topBantu] = pivot;
+            stackBantu[topBantu] = pivot - 1;
         }
 
         if (pivot + 1 < high) {
@@ -119,9 +141,9 @@ void quickSortRecursive(stack &s, int low, int high) {
         return;
     }
 
-    int p = pivotPoint(s, low, high);
+    int p = pivotRight(s, low, high);
 
-    quickSortRecursive(s, low, p);
+    quickSortRecursive(s, low, p - 1);
     quickSortRecursive(s, p + 1, high);
 }
 
