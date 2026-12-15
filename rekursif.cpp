@@ -14,7 +14,7 @@ int main(){
 
     createStack(s);
 
-    for (size_t i = 0; i < 500; i++)
+    for (size_t i = 0; i < delivery_time.size(); i++)
     {
         id = order_id[i];
         time = delivery_time[i];
